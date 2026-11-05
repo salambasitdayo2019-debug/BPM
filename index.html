@@ -160,7 +160,7 @@
     .order-form-container {
       max-width: 520px;
       margin: 24px auto 0 auto;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       padding: 24px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -177,7 +177,8 @@
       margin-bottom: 6px;
     }
     .form-group input, 
-    .form-group textarea {
+    .form-group textarea, 
+    .form-group select {
       width: 100%;
       padding: 12px 14px;
       font-size: 16px;
@@ -189,8 +190,12 @@
       background: #FFFFFF;
       color: #263238;
     }
+    .form-group select {
+      cursor: pointer;
+    }
     .form-group input:focus,
-    .form-group textarea:focus {
+    .form-group textarea:focus,
+    .form-group select:focus {
       border-color: #C9A227;
       box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.25);
     }
@@ -217,18 +222,6 @@
       font-size: 15px;
       line-height: 1.6;
       color: #FFFFFF;
-    }
-
-    /* Alert Message */
-    .success-alert {
-      display: none;
-      margin-top: 16px;
-      padding: 14px;
-      background-color: #2e7d32;
-      color: #FFFFFF;
-      border-radius: 6px;
-      font-weight: 600;
-      text-align: center;
     }
 
     @media (max-width: 600px) {
@@ -347,7 +340,7 @@
     </div>
   </section>
 
-  <!-- SECTION 7: Order Form -->
+  <!-- SECTION 7: Order Form (Web3Forms) -->
   <section class="section section-green" id="order-form">
     <div class="container">
       <h2 class="section-heading">FILL THE FORM BELOW TO PLACE YOUR ORDER</h2>
@@ -357,38 +350,106 @@
       </div>
 
       <div class="order-form-container">
-        <form id="bp-order-form" onsubmit="handleOrderSubmit(event)">
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms Access Key -->
+          <input type="hidden" name="access_key" value="66dbcd35-3289-4050-b5fa-aff27d234868">
+          
+          <!-- Web3Forms Configuration -->
+          <input type="hidden" name="subject" value="New BP Monitor Order - ₦33,000">
+          <input type="hidden" name="from_name" value="ValueHub Nigeria">
+          <input type="hidden" name="redirect" value="https://bpm-teal.vercel.app/thank-you">
+
+          <!-- Anti-Spam Honeypot -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+          <!-- Field 1: Full Name -->
           <div class="form-group">
             <label for="name">Full Name *</label>
             <input type="text" id="name" name="name" placeholder="Enter your full name" required>
           </div>
 
+          <!-- Field 2: Phone Number -->
           <div class="form-group">
             <label for="phone">Phone Number *</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your active phone number" required>
           </div>
 
+          <!-- Field 3: WhatsApp Number -->
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp Number *</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Enter your WhatsApp number">
+          </div>
+
+          <!-- Field 4: Preferred Delivery Timing -->
+          <div class="form-group">
+            <label for="delivery_timing">When do you want to receive it? *</label>
+            <select id="delivery_timing" name="delivery_timing" required>
+              <option value="" disabled selected>-- Select delivery timing --</option>
+              <option value="Today">Today</option>
+              <option value="Tomorrow">Tomorrow</option>
+              <option value="Will be written in the delivery note">Will be written in the delivery note</option>
+            </select>
+          </div>
+
+          <!-- Field 5: Delivery Address -->
           <div class="form-group">
             <label for="address">Delivery Address *</label>
-            <textarea id="address" name="address" rows="3" placeholder="Enter your delivery address" required></textarea>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your house/office delivery address" required></textarea>
           </div>
 
-          <div class="form-group">
-            <label for="city">City *</label>
-            <input type="text" id="city" name="city" placeholder="Enter your city" required>
-          </div>
-
+          <!-- Field 6: State (Nigeria States Dropdown) -->
           <div class="form-group">
             <label for="state">State *</label>
-            <input type="text" id="state" name="state" placeholder="Enter your state" required>
+            <select id="state" name="state" required>
+              <option value="" disabled selected>-- Select your state --</option>
+              <option value="Abia">Abia</option>
+              <option value="Adamawa">Adamawa</option>
+              <option value="Akwa Ibom">Akwa Ibom</option>
+              <option value="Anambra">Anambra</option>
+              <option value="Bauchi">Bauchi</option>
+              <option value="Bayelsa">Bayelsa</option>
+              <option value="Benue">Benue</option>
+              <option value="Borno">Borno</option>
+              <option value="Cross River">Cross River</option>
+              <option value="Delta">Delta</option>
+              <option value="Ebonyi">Ebonyi</option>
+              <option value="Edo">Edo</option>
+              <option value="Ekiti">Ekiti</option>
+              <option value="Enugu">Enugu</option>
+              <option value="FCT (Abuja)">FCT (Abuja)</option>
+              <option value="Gombe">Gombe</option>
+              <option value="Imo">Imo</option>
+              <option value="Jigawa">Jigawa</option>
+              <option value="Kaduna">Kaduna</option>
+              <option value="Kano">Kano</option>
+              <option value="Katsina">Katsina</option>
+              <option value="Kebbi">Kebbi</option>
+              <option value="Kogi">Kogi</option>
+              <option value="Kwara">Kwara</option>
+              <option value="Lagos">Lagos</option>
+              <option value="Nasarawa">Nasarawa</option>
+              <option value="Niger">Niger</option>
+              <option value="Ogun">Ogun</option>
+              <option value="Ondo">Ondo</option>
+              <option value="Osun">Osun</option>
+              <option value="Oyo">Oyo</option>
+              <option value="Plateau">Plateau</option>
+              <option value="Rivers">Rivers</option>
+              <option value="Sokoto">Sokoto</option>
+              <option value="Taraba">Taraba</option>
+              <option value="Yobe">Yobe</option>
+              <option value="Zamfara">Zamfara</option>
+            </select>
+          </div>
+
+          <!-- Field 7: Delivery Note -->
+          <div class="form-group">
+            <label for="delivery_note">Delivery Note / Special Instructions (Optional)</label>
+            <textarea id="delivery_note" name="delivery_note" rows="2" placeholder="e.g. Call my brother before arriving, landmarks, preferred time, etc."></textarea>
           </div>
 
           <button type="submit" class="form-submit-btn">PLACE ORDER — ₦33,000</button>
         </form>
-
-        <div id="success-alert" class="success-alert">
-          Thank you. Your order has been received. Our team will contact you to confirm delivery.
-        </div>
       </div>
     </div>
   </section>
@@ -397,22 +458,11 @@
   <footer class="section-footer">
     <div class="container">
       <div class="footer-text">
-        <strong>ValueHub Nigeria</strong><br>
-        Customer support: 07043619163
+        <strong>Bash E commerce</strong><br>
+        Customer support: 08080080561
       </div>
     </div>
   </footer>
 
-  <script>
-    function handleOrderSubmit(e) {
-      e.preventDefault();
-      const form = document.getElementById('bp-order-form');
-      const alertBox = document.getElementById('success-alert');
-      form.style.display = 'none';
-      alertBox.style.display = 'block';
-      // To redirect to the confirmation page instead, use:
-      // window.location.href = 'confirmation-page.html';
-    }
-  </script>
 </body>
 </html>
