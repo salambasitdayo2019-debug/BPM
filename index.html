@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechargeable Wrist BP Monitor — ValueHub Nigeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #263238;
+      background-color: #F7F3E8;
+      line-height: 1.5;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .section {
+      padding: 35px 20px;
+      width: 100%;
+    }
+    .section-cream {
+      background-color: #F7F3E8;
+    }
+    .section-green {
+      background-color: #0B3D2E;
+      color: #FFFFFF;
+    }
+    .section-white {
+      background-color: #FFFFFF;
+    }
+    .section-footer {
+      background-color: #173F35;
+      color: #FFFFFF;
+      padding: 35px 20px;
+    }
+
+    /* Headings & Text */
+    .eyebrow {
+      color: #C9A227;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .main-title {
+      color: #0B3D2E;
+      font-size: 38px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .section-green .main-title {
+      color: #FFFFFF;
+    }
+    .section-heading {
+      color: #0B3D2E;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .section-green .section-heading {
+      color: #FFFFFF;
+    }
+    .price-headline {
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .subtext {
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .text-white {
+      color: #FFFFFF;
+    }
+    .text-dark {
+      color: #263238;
+    }
+
+    /* Images */
+    .img-wrap {
+      width: 100%;
+      text-align: center;
+      margin: 16px 0 24px 0;
+    }
+    .img-wrap img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn-wrap {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .cta-button {
+      display: inline-block;
+      background-color: #C9A227;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 480px;
+    }
+    .cta-button:hover {
+      background-color: #b08d20;
+    }
+    .cta-button:active {
+      transform: scale(0.99);
+    }
+
+    /* Benefits List */
+    .benefits-list {
+      max-width: 580px;
+      margin: 0 auto 24px auto;
+      padding-left: 28px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .benefits-list li {
+      margin-bottom: 10px;
+    }
+
+    /* Order Form */
+    .order-form-container {
+      max-width: 520px;
+      margin: 24px auto 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-group input, 
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      outline: none;
+      box-sizing: border-box;
+      background: #FFFFFF;
+      color: #263238;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #C9A227;
+      box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.25);
+    }
+    .form-submit-btn {
+      width: 100%;
+      background-color: #C9A227;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.2s ease;
+    }
+    .form-submit-btn:hover {
+      background-color: #b08d20;
+    }
+
+    /* Footer */
+    .footer-text {
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #FFFFFF;
+    }
+
+    /* Alert Message */
+    .success-alert {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background-color: #2e7d32;
+      color: #FFFFFF;
+      border-radius: 6px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .main-title {
+        font-size: 28px;
+      }
+      .price-headline {
+        font-size: 32px;
+      }
+      .section-heading {
+        font-size: 24px;
+      }
+      .cta-button {
+        font-size: 17px;
+        padding: 12px 20px;
+      }
+      .order-form-container {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 1: Intro -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="eyebrow">INTRODUCING</div>
+      <h1 class="main-title">RECHARGEABLE WRIST BLOOD PRESSURE MONITOR</h1>
+      <div class="subtext text-dark">
+        BEST RECHARGEABLE WRIST BP MONITOR<br>
+        <strong>BLOOD PRESSURE METER • SMART • AUTOMATIC • WRIST TYPE • DIGITAL</strong>
+      </div>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f954c642c58cf16c44fb57.jpeg" alt="Rechargeable Wrist Blood Pressure Monitor">
+      </div>
+      <div class="btn-wrap">
+        <a href="#order-form" class="cta-button">ORDER NOW — PAYMENT ON DELIVERY</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Promo Price -->
+  <section class="section section-green">
+    <div class="container">
+      <h2 class="section-heading">PROMO PRICE, HEAVILY DISCOUNTED!</h2>
+      <div class="price-headline">PAY ₦33,000 TODAY!</div>
+      <div class="subtext text-white">
+        <strong>FREE DELIVERY • PAYMENT ON DELIVERY</strong>
+      </div>
+      <div class="btn-wrap">
+        <a href="#order-form" class="cta-button">ORDER NOW — PAYMENT ON DELIVERY</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Product Gallery -->
+  <section class="section section-white">
+    <div class="container">
+      <h2 class="section-heading">SEE THE PRODUCT</h2>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f9555002a7ea95d40fbcc0.jpeg" alt="Wrist BP Monitor Preview 1">
+      </div>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f9558842c58c84ce4517b5.jpeg" alt="Wrist BP Monitor Preview 2">
+      </div>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f9559ead50b26ae8694548.jpeg" alt="Wrist BP Monitor Preview 3">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Benefits -->
+  <section class="section section-cream">
+    <div class="container">
+      <h2 class="section-heading">BENEFITS OF OUR RECHARGEABLE WRIST BLOOD PRESSURE MONITOR</h2>
+      <ul class="benefits-list text-dark">
+        <li><strong>Instant and easy blood-pressure monitoring</strong></li>
+        <li><strong>Portable and travel-friendly</strong></li>
+        <li><strong>Easy to use at home</strong></li>
+        <li><strong>Memory function for health tracking</strong></li>
+      </ul>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f955baad50b21b82694975.jpeg" alt="Product Benefit 1">
+      </div>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f955dd5da41920834030f3.jpeg" alt="Product Benefit 2">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Risk-Free Guarantee -->
+  <section class="section section-white">
+    <div class="container">
+      <h2 class="section-heading">RISK-FREE PURCHASE</h2>
+      <h2 class="section-heading">MONEY-BACK GUARANTEED</h2>
+      <h2 class="section-heading" style="font-size: 25px;">FREE DELIVERY AND PAYMENT ON DELIVERY</h2>
+      <div class="subtext text-dark" style="font-size: 17px; max-width: 580px; margin: 0 auto 20px auto;">
+        Please order responsibly. Only place an order if you are available to receive it and ready to pay on delivery.
+      </div>
+      <div class="btn-wrap">
+        <a href="#order-form" class="cta-button">I WILL ACCEPT MY ORDER</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Highlights -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f95604c3bfa42cd5a00701.jpeg" alt="Wrist Monitor Feature 1">
+      </div>
+      <div class="img-wrap">
+        <img src="https://assets.cdn.filesafe.space/RmfZdjs30eYsVmHo88TH/media/68f95615d30cc4a5c5007d27.jpeg" alt="Wrist Monitor Feature 2">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: Order Form -->
+  <section class="section section-green" id="order-form">
+    <div class="container">
+      <h2 class="section-heading">FILL THE FORM BELOW TO PLACE YOUR ORDER</h2>
+      <div class="subtext text-white">
+        PRICE: <strong>₦33,000</strong><br>
+        Free delivery nationwide • Payment on delivery
+      </div>
+
+      <div class="order-form-container">
+        <form id="bp-order-form" onsubmit="handleOrderSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your delivery address" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="city">City *</label>
+            <input type="text" id="city" name="city" placeholder="Enter your city" required>
+          </div>
+
+          <div class="form-group">
+            <label for="state">State *</label>
+            <input type="text" id="state" name="state" placeholder="Enter your state" required>
+          </div>
+
+          <button type="submit" class="form-submit-btn">PLACE ORDER — ₦33,000</button>
+        </form>
+
+        <div id="success-alert" class="success-alert">
+          Thank you. Your order has been received. Our team will contact you to confirm delivery.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: Footer -->
+  <footer class="section-footer">
+    <div class="container">
+      <div class="footer-text">
+        <strong>ValueHub Nigeria</strong><br>
+        Customer support: 07043619163
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('bp-order-form');
+      const alertBox = document.getElementById('success-alert');
+      form.style.display = 'none';
+      alertBox.style.display = 'block';
+      // To redirect to the confirmation page instead, use:
+      // window.location.href = 'confirmation-page.html';
+    }
+  </script>
+</body>
+</html>
