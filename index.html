@@ -86,6 +86,20 @@
     .form-submit-btn:hover { background-color: #b08d20; }
     .form-submit-btn:disabled { opacity: 0.7; cursor: wait; }
 
+    .field-error { color: #FFB4A8; font-size: 13px; font-weight: 600; margin-top: 6px; }
+    .has-error input[type="text"], .has-error input[type="tel"], .has-error select, .has-error textarea { border-color: #FF6B5A; box-shadow: 0 0 0 2px rgba(255,107,90,0.3); }
+    .has-error .package-card { border-color: #FF6B5A; }
+    .package-options { display: flex; flex-direction: column; gap: 10px; }
+    .form-group label.package-card {
+      display: flex; align-items: center; gap: 12px; background: #FFFFFF; color: #263238;
+      border: 2px solid #ddd; border-radius: 8px; padding: 14px; cursor: pointer; margin-bottom: 0;
+      font-size: 16px; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .package-card input[type="radio"] { width: 20px; height: 20px; accent-color: #0B3D2E; flex: 0 0 auto; padding: 0; }
+    .package-card .pkg-name { flex: 1; font-weight: 700; }
+    .package-card .pkg-price { font-weight: 700; color: #0B3D2E; white-space: nowrap; }
+    .package-card.selected { border-color: #C9A227; background: #FFF8DC; }
+
     .footer-text { text-align: center; font-size: 15px; line-height: 1.6; color: #FFFFFF; }
 
     @media (max-width: 600px) {
@@ -203,12 +217,12 @@
       </div>
 
       <div class="order-form-container">
-        <form id="order-form-el" action="https://api.web3forms.com/submit" method="POST">
+        <form id="order-form-el" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <!-- Web3Forms Access Key -->
           <input type="hidden" name="access_key" value="cafa519c-8f9f-44ea-b344-64e87f72bd61">
 
           <!-- Web3Forms Configuration -->
-          <input type="hidden" name="subject" value="New BP Monitor Order - ₦35,000">
+          <input type="hidden" name="subject" id="subject-field" value="New BP Monitor Order">
           <input type="hidden" name="from_name" value="ValueHub Nigeria">
           <input type="hidden" name="redirect" value="https://bpm-teal.vercel.app/thank-you">
 
@@ -224,13 +238,13 @@
           <!-- Phone Number -->
           <div class="form-group">
             <label for="phone">Phone Number *</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter your active phone number" autocomplete="tel" required>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 08012345678 or +2348012345678" autocomplete="tel" inputmode="tel" maxlength="14" required>
           </div>
 
           <!-- WhatsApp Number -->
           <div class="form-group">
             <label for="whatsapp">WhatsApp Number</label>
-            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Enter your WhatsApp number">
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. 08012345678 or +2348012345678" inputmode="tel" maxlength="14">
           </div>
 
           <!-- Delivery Address -->
@@ -284,10 +298,27 @@
             </select>
           </div>
 
-          <!-- Price -->
-          <div class="form-group">
-            <label for="price">Price *</label>
-            <input type="text" id="price" name="price" value="₦35,000" readonly required>
+          <!-- Package / Price -->
+          <div class="form-group" id="package-group">
+            <label>Choose your package *</label>
+            <div class="package-options">
+              <label class="package-card">
+                <input type="radio" name="package" value="1 Blood Pressure Monitor" data-price="35000">
+                <span class="pkg-name">1 Blood Pressure Monitor</span>
+                <span class="pkg-price">₦35,000</span>
+              </label>
+              <label class="package-card">
+                <input type="radio" name="package" value="2 Blood Pressure Monitors" data-price="65000">
+                <span class="pkg-name">2 Blood Pressure Monitors</span>
+                <span class="pkg-price">₦65,000</span>
+              </label>
+              <label class="package-card">
+                <input type="radio" name="package" value="3 Blood Pressure Monitors" data-price="100000">
+                <span class="pkg-name">3 Blood Pressure Monitors</span>
+                <span class="pkg-price">₦100,000</span>
+              </label>
+            </div>
+            <input type="hidden" id="price" name="price" value="">
           </div>
 
           <!-- When do you want to receive it -->
@@ -307,7 +338,7 @@
             <input type="text" id="specific_date" name="specific_date" placeholder="e.g. Friday 21st November">
           </div>
 
-          <button type="submit" class="form-submit-btn" id="submit-btn">PLACE ORDER — ₦35,000</button>
+          <button type="submit" class="form-submit-btn" id="submit-btn">PLACE ORDER</button>
         </form>
       </div>
     </div>
@@ -331,56 +362,146 @@
     var dateInput = document.getElementById('specific_date');
     var nameEl = document.getElementById('name');
     var phoneEl = document.getElementById('phone');
+    var waEl = document.getElementById('whatsapp');
+    var priceEl = document.getElementById('price');
+    var subjectEl = document.getElementById('subject-field');
     var submitBtn = document.getElementById('submit-btn');
+    var pkgGroup = document.getElementById('package-group');
 
-    var submitted = false;        // true once the real order is submitted
-    var abandonSent = false;      // abandoned-cart alert already sent
-    var checkoutTracked = false;  // TikTok InitiateCheckout fired
+    var submitted = false;
+    var abandonSent = false;
+    var checkoutTracked = false;
     var idleTimer = null;
-    var IDLE_MS = 45000;          // 45s of inactivity after name + phone filled
+    var IDLE_MS = 45000;
 
-    /* Show/hide the specific date box */
+    /* ---------- Phone handling ---------- */
+    // Keep digits only (and a single leading +). Cap the length:
+    //  starts with 0            -> max 11 digits
+    //  starts with + / 234 / other -> max 13 digits (234 + 10 digits)
+    function cleanPhone(v) {
+      var plus = v.trim().charAt(0) === '+';
+      var digits = v.replace(/\D/g, '');
+      var max = digits.charAt(0) === '0' && !plus ? 11 : 13;
+      digits = digits.slice(0, max);
+      return (plus ? '+' : '') + digits;
+    }
+    function phoneError(v, required) {
+      if (!v) return required ? 'Please enter your phone number.' : '';
+      var plus = v.charAt(0) === '+';
+      var digits = v.replace(/\D/g, '');
+      if (!plus && digits.charAt(0) === '0') {
+        return digits.length === 11 ? '' : 'Number starting with 0 must be exactly 11 digits.';
+      }
+      if (/^234\d{10}$/.test(digits)) return '';
+      return 'Enter 11 digits starting with 0 (e.g. 08012345678) or +234 followed by 10 digits.';
+    }
+    [phoneEl, waEl].forEach(function (el) {
+      el.addEventListener('input', function () {
+        var c = cleanPhone(el.value);
+        if (c !== el.value) el.value = c;
+      });
+    });
+
+    /* ---------- Errors ---------- */
+    function clearError(group) {
+      group.classList.remove('has-error');
+      var e = group.querySelector('.field-error');
+      if (e) e.remove();
+    }
+    function showError(group, msg) {
+      clearError(group);
+      group.classList.add('has-error');
+      var d = document.createElement('div');
+      d.className = 'field-error';
+      d.textContent = msg;
+      group.appendChild(d);
+    }
+    form.querySelectorAll('.form-group').forEach(function (g) {
+      g.addEventListener('input', function () { clearError(g); });
+      g.addEventListener('change', function () { clearError(g); });
+    });
+
+    /* ---------- Specific date toggle ---------- */
     timing.addEventListener('change', function () {
       var show = timing.value === 'Specific Date';
       dateGroup.style.display = show ? 'block' : 'none';
       dateInput.required = show;
-      if (!show) dateInput.value = '';
+      if (!show) { dateInput.value = ''; clearError(dateGroup); }
     });
 
-    function hasLead() {
-      var phoneDigits = phoneEl.value.replace(/\D/g, '');
-      return nameEl.value.trim().length >= 2 && phoneDigits.length >= 10;
+    /* ---------- Package / price ---------- */
+    function selectedPkg() { return form.querySelector('input[name="package"]:checked'); }
+    function currentValue() { var p = selectedPkg(); return p ? Number(p.dataset.price) : 35000; }
+    function naira(n) { return '₦' + n.toLocaleString('en-NG'); }
+    form.querySelectorAll('input[name="package"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        form.querySelectorAll('.package-card').forEach(function (c) {
+          c.classList.toggle('selected', c.querySelector('input').checked);
+        });
+        var v = currentValue();
+        priceEl.value = naira(v);
+        submitBtn.textContent = 'PLACE ORDER — ' + naira(v);
+        subjectEl.value = 'New BP Monitor Order - ' + r.value + ' - ' + naira(v);
+      });
+    });
+
+    /* ---------- Validation (jumps to first missing field) ---------- */
+    function groupOf(el) { return el.closest('.form-group'); }
+    function validate() {
+      var checks = [
+        [groupOf(nameEl), nameEl, function () { return nameEl.value.trim().length < 2 ? 'Please enter your full name.' : ''; }],
+        [groupOf(phoneEl), phoneEl, function () { return phoneError(phoneEl.value, true); }],
+        [groupOf(waEl), waEl, function () { return phoneError(waEl.value, false); }],
+        [pkgGroup, pkgGroup.querySelector('input'), function () { return selectedPkg() ? '' : 'Please choose a package.'; }],
+        [groupOf(timing), timing, function () { return timing.value ? '' : 'Please select when you want to receive your order.'; }],
+        [dateGroup, dateInput, function () { return timing.value === 'Specific Date' && !dateInput.value.trim() ? 'Please write the date you want to receive it.' : ''; }]
+      ];
+      var first = null;
+      checks.forEach(function (c) {
+        var msg = c[2]();
+        if (msg) {
+          showError(c[0], msg);
+          if (!first) first = c;
+        } else {
+          clearError(c[0]);
+        }
+      });
+      if (first) {
+        first[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { try { first[1].focus({ preventScroll: true }); } catch (e) {} }, 350);
+        return false;
+      }
+      return true;
     }
 
-    /* TikTok: fire InitiateCheckout the first time they start filling the form */
+    /* ---------- TikTok + abandoned cart ---------- */
+    function hasLead() {
+      return nameEl.value.trim().length >= 2 && phoneError(phoneEl.value, true) === '';
+    }
     function trackCheckoutStart() {
       if (checkoutTracked) return;
       checkoutTracked = true;
-      try {
-        ttq.track('InitiateCheckout', { content_type: 'product', currency: 'NGN', value: 35000 });
-      } catch (e) {}
+      try { ttq.track('InitiateCheckout', { content_type: 'product', currency: 'NGN', value: currentValue() }); } catch (e) {}
     }
-
-    /* Send abandoned cart lead to Web3Forms */
     function sendAbandonedCart() {
       if (submitted || abandonSent || !hasLead()) return;
       abandonSent = true;
-
+      var p = selectedPkg();
       var payload = {
         access_key: 'cafa519c-8f9f-44ea-b344-64e87f72bd61',
-        subject: 'ABANDONED CART - BP Monitor - ₦35,000',
+        subject: 'ABANDONED CART - BP Monitor' + (p ? ' - ' + p.value + ' - ' + naira(currentValue()) : ''),
         from_name: 'ValueHub Nigeria',
         status: 'ABANDONED CART (did not click submit)',
         name: nameEl.value.trim(),
         phone: phoneEl.value.trim(),
-        whatsapp: document.getElementById('whatsapp').value.trim(),
+        whatsapp: waEl.value.trim(),
         address: document.getElementById('address').value.trim(),
         state: document.getElementById('state').value,
-        price: '₦35,000',
+        package: p ? p.value : 'Not selected',
+        price: p ? naira(currentValue()) : 'Not selected',
         delivery_timing: timing.value,
         specific_date: dateInput.value.trim()
       };
-
       try {
         fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -389,43 +510,28 @@
           keepalive: true
         });
       } catch (e) {}
-
-      try {
-        ttq.track('AddToCart', { content_type: 'product', currency: 'NGN', value: 35000 });
-      } catch (e) {}
+      try { ttq.track('AddToCart', { content_type: 'product', currency: 'NGN', value: currentValue() }); } catch (e) {}
     }
-
     function resetIdleTimer() {
       clearTimeout(idleTimer);
       if (submitted || abandonSent) return;
-      if (hasLead()) {
-        idleTimer = setTimeout(sendAbandonedCart, IDLE_MS);
-      }
+      if (hasLead()) idleTimer = setTimeout(sendAbandonedCart, IDLE_MS);
     }
-
     ['input', 'change'].forEach(function (evt) {
-      form.addEventListener(evt, function () {
-        trackCheckoutStart();
-        resetIdleTimer();
-      });
+      form.addEventListener(evt, function () { trackCheckoutStart(); resetIdleTimer(); });
     });
-
-    /* Fire when they leave / close / switch away without submitting */
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') sendAbandonedCart();
     });
     window.addEventListener('pagehide', sendAbandonedCart);
 
-    /* Real submit */
-    form.addEventListener('submit', function () {
+    /* ---------- Submit ---------- */
+    form.addEventListener('submit', function (e) {
+      if (!validate()) { e.preventDefault(); return; }
       submitted = true;
       clearTimeout(idleTimer);
       submitBtn.disabled = true;
       submitBtn.textContent = 'PLACING ORDER...';
-      try {
-        ttq.track('PlaceAnOrder', { content_type: 'product', currency: 'NGN', value: 35000 });
-        ttq.track('SubmitForm');
-      } catch (e) {}
     });
   })();
   </script>
