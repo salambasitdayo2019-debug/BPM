@@ -135,7 +135,7 @@
   <section class="section section-green">
     <div class="container">
       <h2 class="section-heading">PROMO PRICE, HEAVILY DISCOUNTED!</h2>
-      <div class="price-headline">PAY ₦35,000 TODAY!</div>
+      <div class="price-headline">PAY ₦26,000 TODAY!</div>
       <div class="subtext text-white">
         <strong>FREE DELIVERY • PAYMENT ON DELIVERY</strong>
       </div>
@@ -212,7 +212,7 @@
     <div class="container">
       <h2 class="section-heading">FILL THE FORM BELOW TO PLACE YOUR ORDER</h2>
       <div class="subtext text-white">
-        PRICE: <strong>₦35,000</strong><br>
+        PRICE: <strong>₦26,000</strong><br>
         Free delivery nationwide • Payment on delivery
       </div>
 
@@ -303,9 +303,9 @@
             <label>Choose your package *</label>
             <div class="package-options">
               <label class="package-card">
-                <input type="radio" name="package" value="1 Blood Pressure Monitor" data-price="35000">
+                <input type="radio" name="package" value="1 Blood Pressure Monitor" data-price="26000">
                 <span class="pkg-name">1 Blood Pressure Monitor</span>
-                <span class="pkg-price">₦35,000</span>
+                <span class="pkg-price">₦26,000</span>
               </label>
               <label class="package-card">
                 <input type="radio" name="package" value="2 Blood Pressure Monitors" data-price="65000">
@@ -431,7 +431,7 @@
 
     /* ---------- Package / price ---------- */
     function selectedPkg() { return form.querySelector('input[name="package"]:checked'); }
-    function currentValue() { var p = selectedPkg(); return p ? Number(p.dataset.price) : 35000; }
+    function currentValue() { var p = selectedPkg(); return p ? Number(p.dataset.price) : 26000; }
     function naira(n) { return '₦' + n.toLocaleString('en-NG'); }
     form.querySelectorAll('input[name="package"]').forEach(function (r) {
       r.addEventListener('change', function () {
